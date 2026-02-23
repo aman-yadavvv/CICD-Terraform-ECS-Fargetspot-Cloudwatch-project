@@ -2,8 +2,12 @@ resource "aws_ecs_service" "app_service" {
   name            = "app-service"
   cluster         = aws_ecs_cluster.app_cluster.id
   task_definition = aws_ecs_task_definition.app_task.arn
-  desired_count   = 1
-  launch_type     = "FARGATE"
+  desired_count   = 2
+
+  capacity_provider_strategy {
+  capacity_provider = "FARGATE_SPOT"
+  weight            = 1
+  }
 
   network_configuration {
     subnets          = [aws_subnet.private.id, aws_subnet.private2.id]
